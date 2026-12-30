@@ -4,6 +4,11 @@ import com.google.gson.Gson;
 import io.javalin.Javalin;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
+import software.ulpgc.katas.architecture.ports.Input;
+import software.ulpgc.katas.architecture.ports.Output;
+import software.ulpgc.katas.architecture.useCases.CalculateFibonacciSeriesUseCase;
+import software.ulpgc.katas.infrastructure.adapters.ContextInput;
+import software.ulpgc.katas.infrastructure.adapters.JsonSeriesSerializer;
 
 
 public class Main {
@@ -12,24 +17,13 @@ public class Main {
     }
 
     private static void init(JavalinConfig javalinConfig) {
-        javalinConfig.routes.get("/fibonacci", context -> fibonacci(context));
+        javalinConfig.routes.get("/fibonacci", Main::fibonacci);
     }
 
-    private static void fibonacci(Context context) {
-        int n = Integer.parseInt(context.queryParam("n"));
-        context.result(new Gson().toJson(fibonacci((n))));
+    private static void fibonacci(Context context){
+        Input input = new ContextInput(context);
+        Output output = new CalculateFibonacciSeriesUseCase(new JsonSeriesSerializer()).execute(input);
+        context.result(output.result());
     }
 
-    private static int[] fibonacci(int n) {
-        int[] values = new int[n];
-        int a = 0;
-        int b = 1;
-        for (int i = 0; i < n; i++){
-            values[i] = a;
-            int c = a + b;
-            a = b;
-            b = c;
-        }
-        return values;
-    }
 }
