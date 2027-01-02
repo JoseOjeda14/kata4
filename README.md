@@ -24,6 +24,7 @@ En esta cuarta kata he pasado de consumir un *web service* (como en la Kata 3) a
 3. **Limpieza del `Main` y comprobación:**
 
    * He limpiado `Main.java` eliminando el cálculo antiguo y el `import` de Gson, dejando que solo cree `ContextInput`, ejecute `CalculateFibonacciSeriesUseCase(new JsonSeriesSerializer())` y devuelva `output.result()` mediante `context.result(...)`.
+  
 
 ## Estructura del proyecto
 
@@ -39,3 +40,6 @@ En esta cuarta kata he pasado de consumir un *web service* (como en la Kata 3) a
 2. Dejar que **Maven** descargue las dependencias del `pom.xml` (Javalin, Gson y `slf4j-simple`).
 3. Ejecutar `Main.java` para arrancar el servidor en el puerto `8080`.
 4. Abrir en el navegador una URL como `http://localhost:8080/fibonacci?n=10` para obtener la serie en JSON (`[0,1,1,2,3,5,8,13,21,34]`).
+
+## Vídeo 
+Enlace al vídeo de la kata 4: https://youtu.be/u1k6OAeCMK0
